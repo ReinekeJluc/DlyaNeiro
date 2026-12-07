@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт с обзорами фильмов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main">
+
+    <header class="header">
+      <a href="#" class="logo">
+        <svg class="logo-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <mask id="stroke0_1_369" fill="white">
+            <path d="M0 20C0 8.95431 8.95431 0 20 0V0C31.0457 0 40 8.95431 40 20V20C40 31.0457 31.0457 40 20 40V40C8.95431 40 0 31.0457 0 20V20Z"/>
+          </mask>
+          <path d="M20 40V40C31.0457 40 40 31.0457 40 20V20C40 8.95431 31.0457 0 20 0V0C8.95431 0 0 8.95431 0 20V20C0 31.0457 8.95431 40 20 40Z" stroke-width="8" stroke="#FF9C07" mask="url(#stroke0_1_369)"/>
+          <rect x="18" y="18" width="4" height="4" rx="2" fill="#FF9C07"/>
+          <rect x="16" y="7" width="8" height="8" rx="4" fill="#FF9C07"/>
+          <rect x="16" y="25" width="8" height="8" rx="4" fill="#FF9C07"/>
+          <rect x="33" y="16" width="8" height="8" rx="4" transform="rotate(90 33 16)" fill="#FF9C07"/>
+          <rect x="15" y="16" width="8" height="8" rx="4" transform="rotate(90 15 16)" fill="#FF9C07"/>
+        </svg>
+        <span class="logo-text">Сайт с обзорами<br>фильмов</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" id="navRegister">Регистрация</a>
+        <a href="#" id="navLogin">Вход</a>
+      </nav>
+      <div class="header-line"></div>
+    </header>
+
+    <h1 class="page-title">Топ 20 фильмов</h1>
+    <button class="btn-add-review" id="btnAddReview">
+      <svg class="plus-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="9" width="16" height="2" rx="1" fill="white"/>
+        <rect x="11" y="2" width="16" height="2" rx="1" transform="rotate(90 11 2)" fill="white"/>
+      </svg>
+      <span>Добавить обзор</span>
+    </button>
+
+    <main class="cards-grid" id="cardsGrid"></main>
+
+    <button class="btn-show-more" id="showMoreBtn">
+      <svg class="arrow-down" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 7L10 13L16 7" stroke-width="2" stroke-linecap="round" stroke="#FF9C07"/>
+      </svg>
+      <span>Показать еще</span>
+    </button>
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <a href="mailto:info@gmail.com" class="footer-email">info@gmail.com</a>
+      <span class="footer-dev">Информация о разработчике</span>
+    </footer>
+
+  </div>
+
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-content">
+
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4L16 16" stroke-width="2" stroke-linecap="round" stroke="#B9B9B9"/>
+          <path d="M16 4L4 16" stroke-width="2" stroke-linecap="round" stroke="#B9B9B9"/>
+        </svg>
+      </button>
+
+      <div class="modal-body">
+
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab active" id="tabRegister">Регистрация</button>
+          <button type="button" class="modal-tab" id="tabLogin">Авторизация</button>
+        </div>
+
+        <form class="modal-form" id="formRegister" novalidate>
+          <div class="modal-inputs">
+            <div class="input-wrapper full-width">
+              <input type="text" class="modal-input" id="regName" placeholder=" ">
+              <label for="regName" class="floating-label">Ваше имя</label>
+              <span class="error-text" id="errName"></span>
+            </div>
+            <div class="input-wrapper">
+              <input type="email" class="modal-input" id="regEmail" placeholder=" ">
+              <label for="regEmail" class="floating-label">Email</label>
+              <span class="error-text" id="errEmail"></span>
+            </div>
+            <div class="input-wrapper">
+              <input type="tel" class="modal-input" id="regPhone" placeholder=" ">
+              <label for="regPhone" class="floating-label">Мобильный телефон</label>
+              <span class="error-text" id="errPhone"></span>
+            </div>
+            <div class="input-wrapper">
+              <input type="password" class="modal-input" id="regPass" placeholder=" ">
+              <label for="regPass" class="floating-label">Пароль</label>
+              <span class="error-text" id="errPass"></span>
+            </div>
+            <div class="input-wrapper">
+              <input type="password" class="modal-input" id="regPassConfirm" placeholder=" ">
+              <label for="regPassConfirm" class="floating-label">Повторите пароль</label>
+              <span class="error-text" id="errPassConfirm"></span>
+            </div>
+          </div>
+
+          <label class="modal-checkbox-label">
+            <input type="checkbox" class="modal-checkbox" id="checkAgree">
+            <span>Согласен на обработку <a href="#" class="link-orange">персональный данных</a></span>
+          </label>
+
+          <button type="submit" class="modal-submit-btn disabled" id="btnRegister" disabled>Зарегистрироваться</button>
+        </form>
+
+        <form class="modal-form hidden" id="formLogin" novalidate>
+          <div class="modal-inputs">
+            <div class="input-wrapper">
+              <input type="email" class="modal-input" id="logEmail" placeholder=" ">
+              <label for="logEmail" class="floating-label">Email</label>
+            </div>
+            <div class="input-wrapper">
+              <input type="password" class="modal-input" id="logPass" placeholder=" ">
+              <label for="logPass" class="floating-label">Пароль</label>
+            </div>
+          </div>
+
+          <button type="submit" class="modal-submit-btn disabled" id="btnLogin" disabled>Войти</button>
+        </form>
+
+        <div class="modal-info">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke-width="2" stroke="#838383"/>
+            <rect x="9" y="6" width="2" height="5" rx="1" fill="#838383"/>
+            <rect x="9" y="12" width="2" height="2" rx="1" fill="#838383"/>
+          </svg>
+          <span>Все поля обязательны для заполнения</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const films = [
+      { title: 'Зеленая миля (1999)', poster: 'images/zelmil.png' },
+      { title: 'Список Шиндлера (1993)', poster: 'images/spisokshind.png' },
+      { title: 'Побег из Шоушенка (1994)...', poster: 'images/pobeg.png' },
+      { title: 'Форрест Гамп (1994)...', poster: 'images/forestgump.png' },
+      { title: 'Властелин колец: Возвращение...', poster: 'images/vlastkolecvozvr.png' },
+      { title: 'Властелин колец: Братство Кольц...', poster: 'images/vlastkoleckolec.png' },
+      { title: 'Властелин колец: Две крепости...', poster: 'images/vlastkolecbashni.png' },
+      { title: '1+1 (2011)', poster: 'images/1+1.png' },
+      { title: 'Интерстеллар (2014)...', poster: 'images/interstel.png' },
+      { title: 'Тайна Коко (2017)', poster: 'images/koko.png' }
+    ];
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = films.map((film) => `
+        <div class="card">
+          <div class="card-img">
+            <img src="${film.poster}" alt="${film.title}" loading="lazy">
+          </div>
+          <div class="card-text">
+            <div class="card-title">${film.title}</div>
+            <div class="card-date">
+              <span class="date-text">Добавлено 15 августа</span>
+              <span class="date-mobile">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_7417_364)">
+                  <path d="M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z" stroke-width="2" stroke="#989898"/>
+                  <path d="M6 4V6H8" stroke-width="2" stroke-linecap="round" stroke="#989898"/>
+                  </g>
+                  <defs>
+                  <clipPath id="clip0_7417_364">
+                  <rect width="12" height="12" fill="white"/>
+                  </clipPath>
+                  </defs>
+                </svg>
+                15 августа
+              </span>
+            </div>
+          </div>
+          <button type="button" class="card-btn">Подробнее</button>
+        </div>
+      `).join('');
+    }
+
+    renderCards();
+
+    const modal = document.getElementById('authModal');
+    const closeBtn = document.getElementById('closeModal');
+    const tabRegister = document.getElementById('tabRegister');
+    const tabLogin = document.getElementById('tabLogin');
+    const formRegister = document.getElementById('formRegister');
+    const formLogin = document.getElementById('formLogin');
+
+    function openModal(type) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (type === 'login') switchToLogin();
+      else switchToRegister();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function switchToRegister() {
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      formRegister.classList.remove('hidden');
+      formLogin.classList.add('hidden');
+      validateRegister();
+    }
+
+    function switchToLogin() {
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      formLogin.classList.remove('hidden');
+      formRegister.classList.add('hidden');
+      validateLogin();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+
+    tabRegister.addEventListener('click', switchToRegister);
+    tabLogin.addEventListener('click', switchToLogin);
+
+    document.getElementById('navRegister').addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('register');
+    });
+
+    document.getElementById('navLogin').addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('login');
+    });
+
+    document.getElementById('btnAddReview').addEventListener('click', () => {
+      openModal('register');
+    });
+
+    const btnRegister = document.getElementById('btnRegister');
+    const btnLogin = document.getElementById('btnLogin');
+
+    const regName = document.getElementById('regName');
+    const regEmail = document.getElementById('regEmail');
+    const regPhone = document.getElementById('regPhone');
+    const regPass = document.getElementById('regPass');
+    const regPassConfirm = document.getElementById('regPassConfirm');
+    const checkAgree = document.getElementById('checkAgree');
+
+    const logEmail = document.getElementById('logEmail');
+    const logPass = document.getElementById('logPass');
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[+()\-\s\d]{10,}$/;
+
+    function showError(input, errEl, message) {
+      input.classList.add('invalid');
+      errEl.textContent = message;
+      errEl.classList.add('visible');
+    }
+
+    function clearError(input, errEl) {
+      input.classList.remove('invalid');
+      errEl.textContent = '';
+      errEl.classList.remove('visible');
+    }
+
+    function validateRegister() {
+      let isValid = true;
+
+      if (regName.value.trim() === '') {
+        clearError(regName, document.getElementById('errName'));
+        isValid = false;
+      } else {
+        clearError(regName, document.getElementById('errName'));
+      }
+
+      const emailValue = regEmail.value.trim();
+      const errEmail = document.getElementById('errEmail');
+      if (emailValue === '') {
+        clearError(regEmail, errEmail);
+        isValid = false;
+      } else if (!emailRegex.test(emailValue)) {
+        showError(regEmail, errEmail, 'Введите корректный email');
+        isValid = false;
+      } else {
+        clearError(regEmail, errEmail);
+      }
+
+      const phoneValue = regPhone.value.trim();
+      const errPhone = document.getElementById('errPhone');
+      if (phoneValue === '') {
+        clearError(regPhone, errPhone);
+        isValid = false;
+      } else if (!phoneRegex.test(phoneValue)) {
+        showError(regPhone, errPhone, 'Введите корректный номер телефона');
+        isValid = false;
+      } else {
+        clearError(regPhone, errPhone);
+      }
+
+      if (regPass.value.trim() === '') {
+        clearError(regPass, document.getElementById('errPass'));
+        isValid = false;
+      } else {
+        clearError(regPass, document.getElementById('errPass'));
+      }
+
+      if (regPassConfirm.value.trim() === '' || regPass.value !== regPassConfirm.value) {
+        clearError(regPassConfirm, document.getElementById('errPassConfirm'));
+        isValid = false;
+      } else {
+        clearError(regPassConfirm, document.getElementById('errPassConfirm'));
+      }
+
+      if (!checkAgree.checked) isValid = false;
+
+      toggleBtn(btnRegister, isValid);
+    }
+
+    function validateLogin() {
+      const isEmailFilled = logEmail.value.trim() !== '';
+      const isPassFilled = logPass.value.trim() !== '';
+      const isValid = isEmailFilled && isPassFilled;
+
+      toggleBtn(btnLogin, isValid);
+    }
+
+    function toggleBtn(btn, isValid) {
+      if (isValid) {
+        btn.classList.remove('disabled');
+        btn.disabled = false;
+      } else {
+        btn.classList.add('disabled');
+        btn.disabled = true;
+      }
+    }
+
+    [regName, regEmail, regPhone, regPass, regPassConfirm].forEach(el => {
+      el.addEventListener('input', validateRegister);
+    });
+    checkAgree.addEventListener('change', validateRegister);
+
+    [logEmail, logPass].forEach(el => {
+      el.addEventListener('input', validateLogin);
+    });
+
+    formRegister.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!btnRegister.classList.contains('disabled')) {
+        const data = {
+          name: regName.value.trim(),
+          email: regEmail.value.trim(),
+          phone: regPhone.value.trim(),
+          password: regPass.value,
+          passwordConfirm: regPassConfirm.value,
+          agree: checkAgree.checked
+        };
+        console.log('=== Регистрация ===', data);
+        alert('Форма регистрации отправлена! (см. консоль)');
+        closeModal();
+      }
+    });
+
+    formLogin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!btnLogin.classList.contains('disabled')) {
+        const data = {
+          email: logEmail.value.trim(),
+          password: logPass.value
+        };
+        console.log('=== Авторизация ===', data);
+        alert('Форма авторизации отправлена! (см. консоль)');
+        closeModal();
+      }
+    });
+
+    validateRegister();
+    validateLogin();
+  </script>
+</body>
+</html>
